@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UVR5 Web Vocal Remover</title>
+    <style>
+      :root { color-scheme: light dark; --accent:#38bdf8; --muted:#94a3b8; --danger:#ef4444; }
+      body { margin:0; font-family: ui-sans-serif, system-ui, Arial, sans-serif; }
+      .container { max-width: 960px; margin: 0 auto; padding: 24px; }
+      header { margin-bottom: 12px; }
+      h1 { margin: 0 0 6px; font-size: 28px; }
+      p { color: var(--muted); }
+      .row { margin: 14px 0; }
+      .file { display:inline-flex; align-items:center; gap:12px; padding:8px 10px; border:1px solid #334155; border-radius:8px; }
+      button { padding:10px 14px; border:none; border-radius:8px; background:#334155; color:#e2e8f0; cursor:pointer; }
+      button:disabled { opacity:.5; cursor:not-allowed; }
+      .error { color: var(--danger); white-space: pre-wrap; }
+      .loading { color: var(--accent); }
+      .card { border:1px solid #334155; border-radius:8px; padding:12px; margin:12px 0; }
+      audio { width:100%; margin-top:8px; }
+      .download { color: var(--accent); display:inline-block; margin-top:6px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>UVR5 Web Vocal Remover</h1>
+        <p>Fast local center-cancel or optional cloud UVR5 via backend.</p>
+      </header>
+
+      <div class="row">
+        <label class="file">
+          <input id="file-input" type="file" accept="audio/*" />
+          <span id="file-name">Choose an audio file...</span>
+        </label>
+        <div id="status" class="loading" style="display:none">Processing...</div>
+        <div id="error" class="error" style="display:none"></div>
+      </div>
+
+      <div class="row">
+        <button id="btn-local" disabled>Fast Local (Center Cancel)</button>
+        <button id="btn-cloud" disabled>High-Quality UVR5 (Cloud)</button>
+      </div>
+
+      <div class="card">
+        <h3>Original</h3>
+        <audio id="audio-original" controls></audio>
+      </div>
+
+      <div class="card">
+        <h3>Instrumental</h3>
+        <audio id="audio-inst" controls></audio>
+        <a id="dl-inst" class="download" style="display:none">Download Instrumental WAV</a>
+      </div>
+
+      <div class="card">
+        <h3>Vocals</h3>
+        <audio id="audio-voc" controls></audio>
+        <a id="dl-voc" class="download" style="display:none">Download Vocals WAV</a>
+      </div>
+
+      <footer>
+        <p>Cloud mode needs backend at <code>http://localhost:3001</code> and <code>REPLICATE_API_TOKEN</code>.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="./webapp.js"></script>
+  </body>
+  </html>
